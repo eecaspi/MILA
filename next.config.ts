@@ -4,8 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    // Files in /public are already compressed, so they skip the optimizer (it has a monthly quota).
-    // Only images uploaded from the back office (Supabase Storage) are optimized.
+    // Images are served as-is: the Vercel optimizer has a monthly quota that the free plan exhausts.
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
     deviceSizes: [640, 828, 1200],

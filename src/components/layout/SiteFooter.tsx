@@ -37,11 +37,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="text-center text-[10px] leading-snug text-ink-soft sm:text-start sm:text-sm">
-          <p className="mb-0.5 hidden font-display font-bold text-ink sm:mb-3 sm:block sm:text-base">שקיפות מלאה</p>
-          <p>
-            האתר בשלב הרצה. העסקים במדריך מוצגים על סמך מידע פומבי ובלי קשר מסחרי. הצעות שמסומנות
-            &quot;לדוגמה&quot; שייכות לעסקים פיקטיביים ואינן ניתנות למימוש.
-          </p>
+          <p>הנוסח באתר פונה לנשים וגברים ומנוסח בלשון נקבה לנוחות בלבד.</p>
         </div>
       </div>
       <div className="border-t border-accent/15 bg-surface px-4 py-3 sm:py-4">
@@ -59,7 +55,6 @@ export function SiteFooter() {
           <Link href="/report-problem" className="hover:text-accent">נתקלת בבעיה באתר?</Link>
           <Link href="/terms" className="hover:text-accent">תנאי שימוש</Link>
           <Link href="/privacy" className="hover:text-accent">מדיניות פרטיות</Link>
-          <Link href="/disclosure" className="hover:text-accent">גילוי נאות</Link>
           <Link href="/accessibility" className="hover:text-accent">הצהרת נגישות</Link>
         </nav>
         © {new Date().getFullYear()} {siteConfig.brand.name} · {siteConfig.brand.slogan}

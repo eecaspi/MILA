@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `הצהרת הנגישות של ${siteConfig.brand.name}.`,
 };
 
-const { brand } = siteConfig;
+const { brand, legal } = siteConfig;
 
 export default function Accessibility() {
   return (
@@ -45,8 +45,23 @@ export default function Accessibility() {
         </p>
       </Section>
 
+      <Section title="ייתכנו חלקים שטרם הונגשו">
+        <p>
+          למרות מאמצינו להנגיש את כלל דפי האתר והרכיבים שבו, ייתכן שיתגלו מעת לעת חלקים שטרם הונגשו
+          במלואם או שנדרשת בהם התאמה נוספת. אם נתקלתם בקושי בגלישה או בשימוש באתר, נשמח לקבל פנייה
+          ולטפל בכך בהקדם.
+        </p>
+      </Section>
+
       <Section title="רכזת נגישות ופניות">
         <p>
+          רכזת הנגישות: {legal.accessibilityCoordinator}, טלפון{" "}
+          <a href={`tel:${legal.accessibilityPhone.replace(/-/g, "")}`} className="ltr">
+            {legal.accessibilityPhone}
+          </a>
+          .
+        </p>
+        <p className="mt-2">
           נתקלת בקושי? רוצה לבקש התאמה או חלופה לתוכן? פני אל רכזת הנגישות דרך{" "}
           <Link href="/report-problem?page=accessibility">טופס הפנייה</Link> או במייל <ContactEmail />. נשמח לקבל פירוט של
           הבעיה ושל הכתובת בעמוד, ונטפל בהקדם.
@@ -54,7 +69,7 @@ export default function Accessibility() {
       </Section>
 
       <Section title="תאריך עדכון">
-        <p>ההצהרה עודכנה בתאריך 14 בנובמבר 2026.</p>
+        <p>ההצהרה עודכנה בתאריך 6 בדצמבר 2026.</p>
       </Section>
     </LegalPage>
   );

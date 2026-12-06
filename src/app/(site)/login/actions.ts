@@ -55,6 +55,7 @@ export async function signUp(formData: FormData): Promise<void> {
   if (channel !== "whatsapp" && channel !== "email") back("signup", "channel_required", next);
 
   if (formData.get("terms") !== "yes") back("signup", "terms_required", next);
+  if (formData.get("adult") !== "yes") back("signup", "adult_required", next);
   const marketing = formData.get("marketing") === "yes";
   if (channel === "email" && !marketing) back("signup", "marketing_required", next);
 

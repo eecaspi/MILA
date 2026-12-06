@@ -55,7 +55,6 @@ export function SiteFooter() {
           <Link href="/report-problem" className="hover:text-accent">נתקלת בבעיה באתר?</Link>
           <Link href="/terms" className="hover:text-accent">תנאי שימוש</Link>
           <Link href="/privacy" className="hover:text-accent">מדיניות פרטיות</Link>
-          <Link href="/disclosure" className="hover:text-accent">גילוי נאות</Link>
           <Link href="/accessibility" className="hover:text-accent">הצהרת נגישות</Link>
         </nav>
         © {new Date().getFullYear()} {siteConfig.brand.name} · {siteConfig.brand.slogan}

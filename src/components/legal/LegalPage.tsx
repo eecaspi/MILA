@@ -3,6 +3,8 @@ import { siteConfig } from "@/config/site";
 
 const { legal } = siteConfig;
 
+export const GENDER_NOTE = "הנוסח פונה לנשים וגברים ומנוסח בלשון נקבה לנוחות בלבד.";
+
 /** Shared frame for the legal pages: title, update date, draft notice and readable text. */
 export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -27,9 +29,10 @@ export function LegalPage({ title, children }: { title: string; children: React.
       <nav aria-label="עמודים משפטיים" className="mt-12 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-sm">
         <Link href="/terms">תנאי שימוש</Link>
         <Link href="/privacy">מדיניות פרטיות</Link>
-        <Link href="/disclosure">גילוי נאות</Link>
         <Link href="/accessibility">הצהרת נגישות</Link>
       </nav>
+
+      <p className="mt-6 text-xs text-ink-soft">{GENDER_NOTE}</p>
     </article>
   );
 }

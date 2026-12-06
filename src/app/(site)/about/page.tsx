@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const session = await getSession();
-  const { legal } = siteConfig;
   return (
     <div className="mx-auto max-w-4xl space-y-12 px-4 py-10">
       <header className="grid items-center gap-8 md:grid-cols-[1.4fr_1fr]">
@@ -44,9 +43,6 @@ export default async function AboutPage() {
         </p>
         <p className="mt-3 text-ink-soft">
           כך נוצר שילוב בין חדשנות טכנולוגית, חוויית צרכנות עדכנית ותקשורת אישית בגובה העיניים.
-        </p>
-        <p className="mt-6 text-sm text-ink-soft">
-          מאחורינו עומדת {legal.operatorName} (ח.פ. {legal.companyId}).
         </p>
       </section>
 

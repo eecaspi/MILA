@@ -25,7 +25,7 @@ export const siteConfig = {
     email: "liky.club@gmail.com",
   },
   /**
-   * Details the legal pages (/terms, /privacy, /accessibility, /disclosure) read.
+   * Details the legal pages (/terms, /privacy, /accessibility) read.
    * TEMPORARY placeholders until the operator's real details are known: set them here
    * and every page updates. While `draft` is true each legal page shows a "טיוטה" notice.
    */
@@ -35,11 +35,13 @@ export const siteConfig = {
     /** Company registration number (ח.פ.). */
     companyId: "516941044",
     contactEmail: "liky.club@gmail.com",
-    /** City whose courts have jurisdiction (to be set with the lawyer). */
-    courtCity: "[עיר – להשלמה]",
+    /** Postal address of the database holder; shown in the privacy policy only when set. */
+    address: null as string | null,
+    /** Where Supabase and Vercel store the data (e.g. "Frankfurt, Germany"); shown only when set. */
+    dataRegion: null as string | null,
     /** Bump when terms/privacy text changes materially; stored with each sign-up consent. */
-    termsVersion: "2026-11-26",
-    lastUpdated: "26 בנובמבר 2026",
+    termsVersion: "2026-12-06",
+    lastUpdated: "6 בדצמבר 2026",
     accessibilityCoordinator: "אסתי כספי",
     accessibilityPhone: "058-4949596",
   },

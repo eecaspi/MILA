@@ -86,12 +86,6 @@ export default async function HomePage() {
               בואי לראות את כל ההטבות ←
             </Link>
           </p>
-          {[...now.best, ...now.fresh, ...now.ending, ...now.soon].some((o) => o.status === "demo") && (
-            <p className="mt-3 text-xs text-ink-soft">
-              הצעות שמסומנות &quot;לדוגמה&quot; הן להמחשה בלבד. הצעות אמיתיות מסומנות &quot;הצעה
-              מאומתת&quot; אחרי אישור ישיר מול העסק.
-            </p>
-          )}
         </section>
 
         {!session && (

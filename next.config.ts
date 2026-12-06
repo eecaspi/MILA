@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
     ],
   },
+  async redirects() {
+    return [{ source: "/disclosure", destination: "/terms", permanent: true }];
+  },
   experimental: {
     // Image uploads go through server actions (bucket limit is 5MB).
     serverActions: { bodySizeLimit: "6mb" },

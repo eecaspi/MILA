@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!siteConfig.searchIndexing) return [];
   const base = siteConfig.url.replace(/\/$/, "");
-  const fixed = ["", "/deals", "/businesses", "/community", "/about", "/terms", "/privacy", "/disclosure", "/accessibility"];
+  const fixed = ["", "/deals", "/businesses", "/community", "/about", "/terms", "/privacy", "/accessibility"];
   const entries: MetadataRoute.Sitemap = fixed.map((path) => ({ url: `${base}${path}` }));
   try {
     const offers = await getOffers();

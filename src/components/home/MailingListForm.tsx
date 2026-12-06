@@ -42,7 +42,8 @@ export function MailingListForm() {
       <label className="flex items-start gap-2 text-xs text-ink-soft">
         <input type="checkbox" name="consent" value="yes" required className="mt-0.5 size-4 accent-[var(--color-accent)]" />
         <span>
-          אני מאשרת הצטרפות לקהילה של ליקי במייל וקבלת דיוור והטבות במייל, ואפשר להסיר את עצמי בכל עת. פרטים ב
+          אני מאשרת הצטרפות לקהילה של ליקי במייל וקבלת פרסומות, דיוור והטבות מליקי במייל, ואפשר להסיר את
+          עצמי בכל עת. פרטים ב
           <Link href="/privacy" className="font-semibold text-accent underline">מדיניות הפרטיות</Link>.
         </span>
       </label>

@@ -18,13 +18,7 @@ export function ContractCreateForm() {
           <span className={lab}>עמלה לליקי (%)</span>
           <input name="commissionPercent" type="number" min={1} max={100} step="0.5" required dir="ltr" className={input} />
         </label>
-        <label className="block">
-          <span className={lab}>העמלה</span>
-          <select name="vat" className={input}>
-            <option value="without">לא כוללת מע״מ</option>
-            <option value="with">כוללת מע״מ</option>
-          </select>
-        </label>
+        <input type="hidden" name="vat" value="without" />
         <label className="block">
           <span className={lab}>ימי תשלום מקבלת הדוח</span>
           <input name="paymentDays" type="number" min={0} max={180} required dir="ltr" className={input} />

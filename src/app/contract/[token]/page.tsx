@@ -121,6 +121,9 @@ export default async function ContractPage({ params }: { params: Promise<{ token
           <SignForm token={token} defaultName={row.label} />
         </div>
       )}
+      <p className="mt-6 text-center text-xs text-ink-soft">
+        הנוסח פונה לנשים וגברים ומנוסח בלשון נקבה לנוחות בלבד.
+      </p>
     </main>
   );
 }

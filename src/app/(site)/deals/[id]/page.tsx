@@ -11,7 +11,6 @@ import { OfferImage } from "@/components/deals/OfferImage";
 import { PersonalCode } from "@/components/deals/PersonalCode";
 import { BranchesDialog } from "@/components/deals/BranchesDialog";
 import { RedeemInfo } from "@/components/deals/RedeemInfo";
-import { DemoNotice } from "@/components/ui/DemoNotice";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { siteConfig } from "@/config/site";
 import { getCategory } from "@/data/categories";
@@ -126,13 +125,6 @@ export default async function OfferPage({
                 {offer.likeyPick.note}
               </span>
             </p>
-          )}
-
-          {isDemo && (
-            <DemoNotice>
-              זו <strong>הצעה לדוגמה</strong> של עסק פיקטיבי. היא מראה איך הטבות ייראו באתר, ואי
-              אפשר לממש אותה.
-            </DemoNotice>
           )}
 
           {upcoming && offer.startsOn && (

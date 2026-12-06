@@ -211,13 +211,24 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               <label className="flex cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"
+                  name="adult"
+                  value="yes"
+                  required
+                  disabled={disabled}
+                  className="mt-1 accent-[var(--color-accent)]"
+                />
+                <span>אני מאשרת שגילי 18 ומעלה.</span>
+              </label>
+              <label className="flex cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
                   name="marketing"
                   value="yes"
                   disabled={disabled}
                   className="mt-1 accent-[var(--color-accent)]"
                 />
                 <span>
-                  אני מאשרת לקבל עדכונים והטבות מליקי באימייל. אפשר להסיר בכל עת.
+                  אני מאשרת לקבל פרסומות, עדכונים והטבות מליקי באימייל. אפשר להסיר בכל עת.
                   <span className="block text-xs text-ink-soft">
                     (נדרש למי שבחרה ברשימת העדכונים באימייל)
                   </span>

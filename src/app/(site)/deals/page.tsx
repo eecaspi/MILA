@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DealCard } from "@/components/deals/DealCard";
-import { DemoNotice } from "@/components/ui/DemoNotice";
 import { FilterGroup } from "@/components/ui/FilterGroup";
 import { categories, getCategory, isCategorySlug } from "@/data/categories";
 import { siteConfig } from "@/config/site";
@@ -143,14 +142,6 @@ export default async function DealsPage({ searchParams }: { searchParams: Search
         <p className="mt-2 hidden text-ink-soft sm:block">כל מה ששווה לדעת עליו, במקום אחד.</p>
       </header>
 
-      {offers.some((o) => o.status === "demo") && (
-        <div className="mb-6">
-          <DemoNotice>
-            הצעות שמסומנות <strong>&quot;לדוגמה&quot;</strong> שייכות לעסקים פיקטיביים ואינן ניתנות
-            למימוש. הצעות אמיתיות מופיעות עם התג &quot;הצעה מאומתת ✓&quot;.
-          </DemoNotice>
-        </div>
-      )}
 
       <div className="mb-6 space-y-3 rounded-[var(--radius-card)] bg-surface p-3 sm:mb-8 sm:space-y-5 sm:p-4 shadow-[var(--shadow-card)] md:p-6">
         <SearchBox suggestions={suggestions} defaultValue={q} hidden={{ category, kind, channel, sort }} />

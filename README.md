@@ -131,3 +131,4 @@ Rules (enforced by `npm run check:data` and a DB trigger):
 3. **Next:** admin CRUD for businesses and offers, move directory data to the DB.
 4. **Later:** community recommendations; affiliate network integration and verified purchase points;
    rewards marketplace, tiers, challenges; WhatsApp notifications.
+

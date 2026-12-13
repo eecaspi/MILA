@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
-import { cancelContract } from "@/app/admin/contract-actions";
+import { cancelContract, deleteContract } from "@/app/admin/contract-actions";
 import { ContractCreateForm } from "@/components/admin/ContractCreateForm";
 import { CopyLinkButton } from "@/components/admin/CopyLinkButton";
+import { RowDelete } from "@/components/admin/RowDelete";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "הסכמים" };
@@ -59,6 +60,16 @@ export default async function ContractsPage() {
                     <button type="submit" className="text-ink-soft underline">ביטול הקישור</button>
                   </form>
                 )}
+                <RowDelete
+                  action={deleteContract}
+                  id={c.id as string}
+                  name={c.label as string}
+                  warning={
+                    c.status === "signed"
+                      ? "זה הסכם חתום. המחיקה מוחקת גם את החתימה ואת הפרטים שמולאו, ואי אפשר לשחזר."
+                      : "הקישור יפסיק לעבוד ואי אפשר לשחזר."
+                  }
+                />
               </div>
             </li>
           );

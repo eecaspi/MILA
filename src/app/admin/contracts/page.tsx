@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { cancelContract } from "@/app/admin/contract-actions";
 import { ContractCreateForm } from "@/components/admin/ContractCreateForm";
+import { CopyLinkButton } from "@/components/admin/CopyLinkButton";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "הסכמים" };
@@ -46,6 +47,7 @@ export default async function ContractsPage() {
                 <input readOnly value={url} dir="ltr" aria-label="קישור להסכם" className="w-full rounded-lg border border-line bg-raised px-2 py-1.5 text-xs" />
               )}
               <div className="flex gap-3 text-sm">
+                {c.status !== "cancelled" && <CopyLinkButton value={url} />}
                 {c.status !== "cancelled" && (
                   <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
                     {c.status === "signed" ? "צפייה בהסכם החתום" : "תצוגה כמו שהעסק רואה"}

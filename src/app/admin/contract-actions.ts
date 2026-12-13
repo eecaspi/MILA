@@ -51,3 +51,12 @@ export async function cancelContract(formData: FormData): Promise<void> {
   await supabase.from("business_contracts").update({ status: "cancelled" }).eq("id", id).eq("status", "sent");
   revalidatePath("/admin/contracts");
 }
+
+export async function deleteContract(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return;
+  const supabase = await createClient();
+  await supabase.from("business_contracts").delete().eq("id", id);
+  revalidatePath("/admin/contracts");
+}

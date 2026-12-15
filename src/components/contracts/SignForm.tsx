@@ -3,30 +3,31 @@
 import { useActionState } from "react";
 import { signContract, type SignState } from "@/app/contract/[token]/actions";
 import { SignaturePad } from "@/components/contracts/SignaturePad";
-import { FIELD_KEYS, FIELD_LABELS } from "@/lib/contracts/template";
+import { FIELD_LABELS, FORM_KEYS } from "@/lib/contracts/template";
 
-const LONG = new Set(["offer", "restrictions", "places", "redemption"]);
+const LONG = new Set(["offer"]);
+const DATES = new Set(["validityFrom", "validityTo"]);
 
 export function SignForm({ token, defaultName }: { token: string; defaultName: string }) {
   const [state, action, pending] = useActionState<SignState, FormData>(signContract.bind(null, token), {});
   const input = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-base text-ink";
   return (
     <form action={action} className="space-y-5">
-      <h2 className="text-lg font-bold text-ink">נספח א&apos;: פרטי העסק וההטבה</h2>
+      <h2 className="text-lg font-bold text-ink">נספח א&apos;: פרטי העסק והקופון</h2>
       <div className="space-y-3">
-        {FIELD_KEYS.map((key) => (
+        {FORM_KEYS.map((key) => (
           <label key={key} className="block">
             <span className="mb-1 block text-sm font-semibold text-ink">{FIELD_LABELS[key]}</span>
             {LONG.has(key) ? (
-              <textarea name={key} rows={2} maxLength={400} required={key !== "restrictions"} className={input} />
+              <textarea name={key} rows={2} maxLength={400} required className={input} />
             ) : (
               <input
                 name={key}
                 maxLength={400}
                 required
                 defaultValue={key === "legalName" ? defaultName : ""}
-                dir={key === "contactEmail" || key === "contactPhone" ? "ltr" : undefined}
-                type={key === "contactEmail" ? "email" : "text"}
+                dir={key === "contactEmail" || key === "contactPhone" || DATES.has(key) ? "ltr" : undefined}
+                type={key === "contactEmail" ? "email" : DATES.has(key) ? "date" : "text"}
                 className={input}
               />
             )}

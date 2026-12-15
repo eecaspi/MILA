@@ -16,37 +16,18 @@ export function ContractCreateForm() {
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
           <span className={lab}>עמלה לליקי (%)</span>
-          <input name="commissionPercent" type="number" min={1} max={100} step="0.5" required dir="ltr" className={input} />
-        </label>
-        <input type="hidden" name="vat" value="without" />
-        <label className="block">
-          <span className={lab}>ימי תשלום מקבלת הדוח</span>
-          <input name="paymentDays" type="number" min={0} max={180} required dir="ltr" className={input} />
-        </label>
-        <label className="block">
-          <span className={lab}>דוח מכירות</span>
-          <select name="reportPeriod" className={input}>
-            <option value="monthly">חודשי</option>
-            <option value="biweekly">דו־שבועי</option>
-          </select>
+          <input name="commissionPercent" type="number" min={1} max={100} step="0.5" required defaultValue={3} dir="ltr" className={input} />
         </label>
         <label className="block">
           <span className={lab}>ימי הודעה מראש (שינוי / הפסקה)</span>
           <input name="noticeDays" type="number" min={0} max={180} required dir="ltr" className={input} />
         </label>
-        <label className="block">
+        <label className="col-span-2 block">
           <span className={lab}>עיר בית המשפט המוסמך</span>
           <input name="courtCity" required maxLength={60} className={input} />
         </label>
       </div>
-      <label className="block">
-        <span className={lab}>תקופת ההסכם (ריק = ללא הגבלה)</span>
-        <input name="term" maxLength={200} placeholder="למשל: 31.12.2027" className={input} />
-      </label>
-      <label className="block">
-        <span className={lab}>רמת חשיפה שסוכמה (אפשר להשאיר ריק)</span>
-        <input name="exposure" maxLength={300} className={input} />
-      </label>
+      <p className="text-sm text-ink-soft">תקופת ההסכם: שלושה חודשים מיום החתימה.</p>
       {state.error && <p role="alert" className="text-sm font-semibold text-accent">{state.error}</p>}
       {state.ok && <p className="text-sm font-semibold text-ink">נוצר. הקישור מופיע ברשימה למטה.</p>}
       <button type="submit" disabled={pending} className="btn-primary disabled:opacity-60">

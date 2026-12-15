@@ -14,25 +14,23 @@ export async function createContract(_prev: ContractCreateResult, formData: Form
   await requireAdmin();
   const label = text(formData, "label", 120);
   const commissionPercent = Number(formData.get("commissionPercent"));
-  const paymentDays = Number(formData.get("paymentDays"));
   const noticeDays = Number(formData.get("noticeDays"));
   const courtCity = text(formData, "courtCity", 60);
   if (!label) return { error: "צריך שם עסק." };
   if (!Number.isFinite(commissionPercent) || commissionPercent <= 0 || commissionPercent > 100) {
     return { error: "שיעור העמלה צריך להיות בין 1 ל-100." };
   }
-  if (!Number.isInteger(paymentDays) || paymentDays < 0 || paymentDays > 180) return { error: "ימי התשלום לא תקינים." };
   if (!Number.isInteger(noticeDays) || noticeDays < 0 || noticeDays > 180) return { error: "ימי ההודעה מראש לא תקינים." };
   if (!courtCity) return { error: "צריך לכתוב עיר לבית המשפט המוסמך." };
 
   const terms = {
     commissionPercent,
     vat: formData.get("vat") === "with" ? "with" : "without",
-    paymentDays,
-    reportPeriod: formData.get("reportPeriod") === "biweekly" ? "biweekly" : "monthly",
+    paymentDays: 0,
+    reportPeriod: "monthly",
     noticeDays,
-    term: text(formData, "term", 200),
-    exposure: text(formData, "exposure", 300),
+    term: "",
+    exposure: "",
     courtCity,
   };
   const supabase = await createClient();

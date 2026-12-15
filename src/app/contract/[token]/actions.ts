@@ -6,7 +6,8 @@ import { headers } from "next/headers";
 import {
   CONTRACT_VERSION,
   contractPlainText,
-  FIELD_KEYS,
+  FORM_KEYS,
+  isIsoDate,
   parseTerms,
   readFields,
 } from "@/lib/contracts/template";
@@ -26,9 +27,11 @@ export async function signContract(token: string, _prev: SignState, formData: Fo
 
   const get = (key: string) => String(formData.get(key) ?? "");
   const fields = readFields(get);
-  for (const key of FIELD_KEYS) {
-    if (key !== "restrictions" && !fields[key]) return { error: "צריך למלא את כל השדות (מלבד מוצרים והגבלות)." };
+  for (const key of FORM_KEYS) {
+    if (!fields[key]) return { error: "צריך למלא את כל השדות." };
   }
+  if (!isIsoDate(fields.validityFrom) || !isIsoDate(fields.validityTo)) return { error: "תאריכי התוקף לא תקינים." };
+  if (fields.validityTo < fields.validityFrom) return { error: "תאריך הסיום של הקופון לפני תאריך ההתחלה." };
   const signerName = get("signerName").trim().slice(0, 80);
   const signerRole = get("signerRole").trim().slice(0, 80);
   if (signerName.length < 2) return { error: "צריך שם מלא של החותמת." };

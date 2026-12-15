@@ -7,6 +7,7 @@ import { SignForm } from "@/components/contracts/SignForm";
 import { siteConfig } from "@/config/site";
 import {
   FIELD_KEYS,
+  fieldDisplay,
   FIELD_LABELS,
   parseFields,
   parseTerms,
@@ -89,12 +90,12 @@ export default async function ContractPage({ params }: { params: Promise<{ token
 
       {signed && fields ? (
         <div className="space-y-4 rounded-[2rem] border-2 border-accent/30 bg-surface p-6 shadow-[var(--shadow-card)] sm:p-10">
-          <h2 className="text-lg font-bold text-ink">נספח א&apos;: פרטי העסק וההטבה</h2>
+          <h2 className="text-lg font-bold text-ink">נספח א&apos;: פרטי העסק והקופון</h2>
           <dl className="space-y-2 text-sm">
-            {FIELD_KEYS.map((key) => (
+            {FIELD_KEYS.filter((key) => fields[key]).map((key) => (
               <div key={key} className="grid gap-1 sm:grid-cols-[14rem_1fr]">
                 <dt className="font-semibold text-ink">{FIELD_LABELS[key]}</dt>
-                <dd className="text-ink-soft">{fields[key] || "-"}</dd>
+                <dd className="text-ink-soft">{fieldDisplay(key, fields[key])}</dd>
               </div>
             ))}
           </dl>

@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 
-export const CONTRACT_VERSION = "2026-12-v5";
+export const CONTRACT_VERSION = "2026-12-v6";
 
 /** Values the team sets per business when it creates a contract link. */
 export interface ContractTerms {
@@ -23,6 +23,8 @@ export interface ContractFields {
   contactEmail: string;
   places: string;
   offer: string;
+  validityFrom: string;
+  validityTo: string;
   validity: string;
   restrictions: string;
   redemption: string;
@@ -35,11 +37,40 @@ export const FIELD_LABELS: Record<keyof ContractFields, string> = {
   contactPhone: "טלפון",
   contactEmail: "מייל",
   places: "כתובת אתר או סניפים למימוש",
-  offer: "ההטבה (למשל: 20% הנחה על ...)",
+  offer: "הקופון (למשל: 20% הנחה על ...)",
+  validityFrom: "תוקף הקופון: מתאריך",
+  validityTo: "תוקף הקופון: עד תאריך",
   validity: "תוקף ההטבה (מתאריך עד תאריך)",
   restrictions: "מוצרים והגבלות (אם יש)",
   redemption: "אופן השימוש בקופון (קוד / קישור / אחר)",
 };
+
+/** What the business fills in today. Older signed contracts also hold the legacy keys. */
+export const FORM_KEYS: (keyof ContractFields)[] = [
+  "legalName",
+  "companyId",
+  "contactName",
+  "contactPhone",
+  "contactEmail",
+  "offer",
+  "validityFrom",
+  "validityTo",
+];
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isIsoDate(v: string): boolean {
+  return ISO_DATE.test(v) && !Number.isNaN(Date.parse(v));
+}
+
+/** 2027-03-31 -> 31.03.2027. Anything else is returned as is. */
+export function formatDate(v: string): string {
+  return ISO_DATE.test(v) ? v.split("-").reverse().join(".") : v;
+}
+
+export function fieldDisplay(key: keyof ContractFields, value: string): string {
+  return key === "validityFrom" || key === "validityTo" ? formatDate(value) : value;
+}
 
 export function parseTerms(value: unknown): ContractTerms | null {
   if (!value || typeof value !== "object") return null;
@@ -92,7 +123,7 @@ export function contractSections(t: ContractTerms): ContractSection[] {
     {
       title: "3. ההטבה והקופון",
       bullets: [
-        "פרטי ההטבה (שיעור, תוקף, מוצרים, מגבלות ומקום מימוש) נקבעים על ידי בית העסק בנספח א'.",
+        "פרטי הקופון ותוקפו נקבעים על ידי בית העסק בנספח א'.",
         `בית העסק רשאי להחליף או להפסיק הטבה בהודעה בכתב לליקי. השינוי יעלה לפלטפורמה בתוך ${t.noticeDays} ימי עסקים. הטבה שהוצגה ללקוחה לפני השינוי תכובד עד תוקפה.`,
         "ההטבה אמיתית ובתוקף לאורך כל התקופה שבה היא מפורסמת.",
       ],
@@ -156,7 +187,7 @@ export function contractSections(t: ContractTerms): ContractSection[] {
     {
       title: "9. תקופה והפסקה",
       bullets: [
-        `ההסכם חל מיום החתימה ו${t.term ? `עד ${t.term}` : "ללא הגבלת זמן"}.`,
+        `ההסכם חל מיום החתימה ${t.term ? `עד ${t.term}` : "למשך שלושה חודשים"}.`,
         `כל צד רשאי להפסיק את השיתוף בהודעה בכתב של ${t.noticeDays} ימים מראש.`,
         "הפסקה אינה מבטלת חיובים שנוצרו עד מועדה: מכירות שאויחסו לליקי לפני ההפסקה יישארו ברשות עמלה, וקופונים שהופקו וטרם פג תוקפם יכובדו.",
         "ליקי רשאית להשעות או להסיר את בית העסק או את ההטבה מהפלטפורמה אם ההטבה לא כובדה או התקבלו תלונות מהותיות בנוגע למימושה. ככל הניתן, ליקי תעדכן את בית העסק מראש ותאפשר לו להשיב או לתקן את המצב. במקרה דחוף שבו נדרש טיפול מיידי, ליקי תהיה רשאית להשעות או להסיר את ההטבה באופן מיידי, ותעדכן את בית העסק בהקדם.",
@@ -199,8 +230,8 @@ export function contractPlainText(t: ContractTerms, fields: ContractFields): str
     for (const b of s.bullets ?? []) lines.push(`- ${b}`);
   }
   lines.push("נספח א'");
-  for (const key of Object.keys(FIELD_LABELS) as (keyof ContractFields)[]) {
-    lines.push(`${FIELD_LABELS[key]}: ${fields[key]}`);
+  for (const key of FIELD_KEYS) {
+    if (fields[key]) lines.push(`${FIELD_LABELS[key]}: ${fieldDisplay(key, fields[key])}`);
   }
   lines.push(`עמלה: ${t.commissionPercent}%`);
   return lines.join("\n");

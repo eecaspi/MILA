@@ -3,9 +3,9 @@
 import { useActionState, useState } from "react";
 import { signContract, type SignState } from "@/app/contract/[token]/actions";
 import { SignaturePad } from "@/components/contracts/SignaturePad";
-import { FIELD_LABELS, FORM_KEYS } from "@/lib/contracts/template";
+import { FIELD_LABELS, FORM_KEYS, REQUIRED_KEYS } from "@/lib/contracts/template";
 
-const LONG = new Set(["offer", "restrictions", "redemption"]);
+const LONG = new Set(["offer", "restrictions", "redemption", "specialBenefit"]);
 const DATES = new Set(["validityFrom", "validityTo"]);
 
 export function SignForm({ token, defaultName }: { token: string; defaultName: string }) {
@@ -13,7 +13,7 @@ export function SignForm({ token, defaultName }: { token: string; defaultName: s
   const [complete, setComplete] = useState(false);
   const checkComplete = (form: HTMLFormElement) => {
     const fd = new FormData(form);
-    const filled = FORM_KEYS.every((k) => String(fd.get(k) ?? "").trim() !== "");
+    const filled = REQUIRED_KEYS.every((k) => String(fd.get(k) ?? "").trim() !== "");
     const dates = String(fd.get("validityTo") ?? "") >= String(fd.get("validityFrom") ?? "");
     const signer = String(fd.get("signerName") ?? "").trim().length >= 2;
     setComplete(filled && dates && signer && fd.get("authority") === "yes" && fd.get("agree") === "yes");
@@ -27,7 +27,7 @@ export function SignForm({ token, defaultName }: { token: string; defaultName: s
           <label key={key} className="block">
             <span className="mb-1 block text-sm font-semibold text-ink">{FIELD_LABELS[key]}</span>
             {LONG.has(key) ? (
-              <textarea name={key} rows={2} maxLength={400} required className={input} />
+              <textarea name={key} rows={2} maxLength={400} required={REQUIRED_KEYS.includes(key)} className={input} />
             ) : (
               <input
                 name={key}

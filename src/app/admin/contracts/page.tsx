@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import Link from "next/link";
 import { cancelContract, deleteContract } from "@/app/admin/contract-actions";
 import { ContractCreateForm } from "@/components/admin/ContractCreateForm";
 import { CopyLinkButton } from "@/components/admin/CopyLinkButton";
@@ -53,6 +54,11 @@ export default async function ContractsPage() {
                   <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
                     {c.status === "signed" ? "צפייה בהסכם החתום" : "תצוגה כמו שהעסק רואה"}
                   </a>
+                )}
+                {c.status === "sent" && (
+                  <Link href={`/admin/contracts/${c.id as string}/edit`} className="font-semibold text-accent underline">
+                    עריכה
+                  </Link>
                 )}
                 {c.status === "sent" && (
                   <form action={cancelContract}>

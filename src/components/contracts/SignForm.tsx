@@ -5,7 +5,7 @@ import { signContract, type SignState } from "@/app/contract/[token]/actions";
 import { SignaturePad } from "@/components/contracts/SignaturePad";
 import { FIELD_LABELS, FORM_KEYS } from "@/lib/contracts/template";
 
-const LONG = new Set(["offer"]);
+const LONG = new Set(["offer", "restrictions", "redemption"]);
 const DATES = new Set(["validityFrom", "validityTo"]);
 
 export function SignForm({ token, defaultName }: { token: string; defaultName: string }) {

@@ -6,7 +6,7 @@ import { headers } from "next/headers";
 import {
   CONTRACT_VERSION,
   contractPlainText,
-  FORM_KEYS,
+  REQUIRED_KEYS,
   isIsoDate,
   parseTerms,
   readFields,
@@ -27,7 +27,7 @@ export async function signContract(token: string, _prev: SignState, formData: Fo
 
   const get = (key: string) => String(formData.get(key) ?? "");
   const fields = readFields(get);
-  for (const key of FORM_KEYS) {
+  for (const key of REQUIRED_KEYS) {
     if (!fields[key]) return { error: "צריך למלא את כל השדות." };
   }
   if (!isIsoDate(fields.validityFrom) || !isIsoDate(fields.validityTo)) return { error: "תאריכי התוקף לא תקינים." };

@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 
-export const CONTRACT_VERSION = "2026-12-v9";
+export const CONTRACT_VERSION = "2026-12-v10";
 
 /** Values the team sets per business when it creates a contract link. */
 export interface ContractTerms {
@@ -23,6 +23,7 @@ export interface ContractFields {
   contactEmail: string;
   places: string;
   offer: string;
+  specialBenefit: string;
   validityFrom: string;
   validityTo: string;
   validity: string;
@@ -37,7 +38,8 @@ export const FIELD_LABELS: Record<keyof ContractFields, string> = {
   contactPhone: "טלפון",
   contactEmail: "מייל",
   places: "כתובת אתר או סניפים למימוש",
-  offer: "הקופון (למשל: 20% הנחה על ...)",
+  offer: "הקופון הראשון שלך, שיעמוד לשלושת החודשים של ההסכם (למשל: 20% הנחה על ...)",
+  specialBenefit: "ההטבה המיוחדת החודשית, אם כבר ידועה (לא חובה, אפשר להשלים בהמשך)",
   validityFrom: "תוקף הקופון: מתאריך",
   validityTo: "תוקף הקופון: עד תאריך",
   validity: "תוקף ההטבה (מתאריך עד תאריך)",
@@ -57,7 +59,11 @@ export const FORM_KEYS: (keyof ContractFields)[] = [
   "redemption",
   "validityFrom",
   "validityTo",
+  "specialBenefit",
 ];
+
+export const OPTIONAL_KEYS: (keyof ContractFields)[] = ["specialBenefit"];
+export const REQUIRED_KEYS = FORM_KEYS.filter((k) => !OPTIONAL_KEYS.includes(k));
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -136,7 +142,7 @@ export function contractSections(t: ContractTerms): ContractSection[] {
         "בנוסף להטבה השוטפת, בית העסק מתחייב להציע ללקוחות ליקי הטבה מיוחדת אחת בכל חודש קלנדרי, הטבה משמעותית ומיוחדת יותר מההטבה השוטפת, למשל הנחה משמעותית למשך שלושה ימים.",
       ],
       bullets: [
-        "פרטי ההטבה המיוחדת (שיעור, מוצרים, ימים ותנאים) ייקבעו על ידי בית העסק ויועברו לליקי מראש, בכתב, כדי שתוכל לפרסם אותה בזמן.",
+        "פרטי ההטבה המיוחדת (שיעור, מוצרים, ימים ותנאים) ייקבעו על ידי בית העסק ויועברו לליקי מראש, בכתב, כדי שתוכל לפרסם אותה בזמן. אפשר לפרט אותה כבר בנספח א', ואם הפרטים עדיין לא ידועים, ניתן להשלימם בהמשך.",
         "ליקי תפרסם את ההטבה המיוחדת באתר ובערוצי התקשורת שלה, ותוכל להציג אותה בצורה בולטת.",
         "ההטבה המיוחדת היא הטבה לכל דבר: סעיף 5 (עמלה ותשלום) וסעיף 6 (אחריות בית העסק לקופון) חלים עליה במלואם.",
       ],

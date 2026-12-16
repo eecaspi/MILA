@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { signContract, type SignState } from "@/app/contract/[token]/actions";
 import { SignaturePad } from "@/components/contracts/SignaturePad";
 import { FIELD_LABELS, FORM_KEYS } from "@/lib/contracts/template";
@@ -10,9 +10,17 @@ const DATES = new Set(["validityFrom", "validityTo"]);
 
 export function SignForm({ token, defaultName }: { token: string; defaultName: string }) {
   const [state, action, pending] = useActionState<SignState, FormData>(signContract.bind(null, token), {});
+  const [complete, setComplete] = useState(false);
+  const checkComplete = (form: HTMLFormElement) => {
+    const fd = new FormData(form);
+    const filled = FORM_KEYS.every((k) => String(fd.get(k) ?? "").trim() !== "");
+    const dates = String(fd.get("validityTo") ?? "") >= String(fd.get("validityFrom") ?? "");
+    const signer = String(fd.get("signerName") ?? "").trim().length >= 2;
+    setComplete(filled && dates && signer && fd.get("authority") === "yes" && fd.get("agree") === "yes");
+  };
   const input = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-base text-ink";
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} onChange={(e) => checkComplete(e.currentTarget)} onInput={(e) => checkComplete(e.currentTarget)} className="space-y-5">
       <h2 className="text-lg font-bold text-ink">נספח א&apos;: פרטי העסק והקופון</h2>
       <div className="space-y-3">
         {FORM_KEYS.map((key) => (
@@ -61,7 +69,10 @@ export function SignForm({ token, defaultName }: { token: string; defaultName: s
           {state.error}
         </p>
       )}
-      <button type="submit" disabled={pending} className="btn-primary w-full disabled:opacity-60">
+      {!complete && (
+        <p className="text-sm text-ink-soft">אפשר לחתום רק אחרי שממלאים את כל פרטי הנספח, חותמים בשם ומאשרים את שתי התיבות.</p>
+      )}
+      <button type="submit" disabled={pending || !complete} className="btn-primary w-full disabled:opacity-60">
         {pending ? "חותמת..." : "חתימה על ההסכם"}
       </button>
     </form>

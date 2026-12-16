@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/session";
 import { CONTRACT_VERSION } from "@/lib/contracts/template";
 import { createClient } from "@/lib/supabase/server";
@@ -9,6 +10,42 @@ export type ContractCreateResult = { error?: string; ok?: boolean };
 
 const text = (fd: FormData, key: string, max: number) =>
   String(fd.get(key) ?? "").replace(/[<>]/g, "").trim().slice(0, max);
+
+function readContractForm(formData: FormData): { label: string; terms: Record<string, unknown> } | { error: string } {
+  const label = text(formData, "label", 120);
+  const commissionPercent = Number(formData.get("commissionPercent"));
+  const noticeDays = Number(formData.get("noticeDays"));
+  const courtCity = text(formData, "courtCity", 60);
+  if (!label) return { error: "צריך שם עסק." };
+  if (!Number.isFinite(commissionPercent) || commissionPercent <= 0 || commissionPercent > 100) {
+    return { error: "שיעור העמלה צריך להיות בין 1 ל-100." };
+  }
+  if (!Number.isInteger(noticeDays) || noticeDays < 0 || noticeDays > 180) return { error: "ימי ההודעה מראש לא תקינים." };
+  if (!courtCity) return { error: "צריך לכתוב עיר לבית המשפט המוסמך." };
+  return {
+    label,
+    terms: { commissionPercent, vat: "without", paymentDays: 0, reportPeriod: "monthly", noticeDays, term: "", exposure: "", courtCity },
+  };
+}
+
+export async function updateContract(_prev: ContractCreateResult, formData: FormData): Promise<ContractCreateResult> {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/.test(id)) return { error: "הסכם לא נמצא." };
+  const parsed = readContractForm(formData);
+  if ("error" in parsed) return parsed;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("business_contracts")
+    .update({ label: parsed.label, terms: parsed.terms, template_version: CONTRACT_VERSION })
+    .eq("id", id)
+    .eq("status", "sent")
+    .select("id");
+  if (error) return { error: "השמירה נכשלה." };
+  if (!data || data.length === 0) return { error: "אי אפשר לערוך הסכם שכבר נחתם או בוטל." };
+  revalidatePath("/admin/contracts");
+  redirect("/admin/contracts");
+}
 
 export async function createContract(_prev: ContractCreateResult, formData: FormData): Promise<ContractCreateResult> {
   await requireAdmin();

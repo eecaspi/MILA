@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 
-export const CONTRACT_VERSION = "2026-12-v6";
+export const CONTRACT_VERSION = "2026-12-v7";
 
 /** Values the team sets per business when it creates a contract link. */
 export interface ContractTerms {
@@ -41,8 +41,8 @@ export const FIELD_LABELS: Record<keyof ContractFields, string> = {
   validityFrom: "תוקף הקופון: מתאריך",
   validityTo: "תוקף הקופון: עד תאריך",
   validity: "תוקף ההטבה (מתאריך עד תאריך)",
-  restrictions: "מוצרים והגבלות (אם יש)",
-  redemption: "אופן השימוש בקופון (קוד / קישור / אחר)",
+  restrictions: "על אילו פריטים חל הקופון, ומה לא כלול (אם על הכול, לכתוב: על כל המוצרים)",
+  redemption: "איפה ואיך מממשים: באתר, בחנויות או בשניהם (ואם בחנויות, באילו), וקוד או קישור",
 };
 
 /** What the business fills in today. Older signed contracts also hold the legacy keys. */
@@ -53,6 +53,8 @@ export const FORM_KEYS: (keyof ContractFields)[] = [
   "contactPhone",
   "contactEmail",
   "offer",
+  "restrictions",
+  "redemption",
   "validityFrom",
   "validityTo",
 ];

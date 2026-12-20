@@ -20,8 +20,8 @@ export function BusinessCard({ business, offers }: { business: Business; offers?
 
         {/* Phones: tap to open the inside of the card. */}
         {more && (
-          <details className="group/more px-5 pb-5 md:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-center gap-1 rounded-full bg-raised py-2 text-sm font-semibold text-accent [&::-webkit-details-marker]:hidden">
+          <details className="group/more px-3 pb-3 sm:px-5 sm:pb-5 md:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-center gap-1 rounded-full bg-raised py-1.5 text-xs font-semibold text-accent sm:py-2 sm:text-sm [&::-webkit-details-marker]:hidden">
               <span className="group-open/more:hidden">עוד על העסק</span>
               <span className="hidden group-open/more:inline">פחות</span>
               <span aria-hidden className="transition-transform group-open/more:rotate-180">

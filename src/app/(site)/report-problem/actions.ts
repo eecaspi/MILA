@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { notifyTeam } from "@/lib/notify/email";
 import { createClient } from "@/lib/supabase/server";
 
 function clean(value: FormDataEntryValue | null, max: number): string {
@@ -25,5 +26,11 @@ export async function submitReport(formData: FormData): Promise<void> {
     p_page: page.startsWith("/") ? page : "",
   });
   if (error) redirect("/report-problem?error=failed");
+  const name = clean(formData.get("name"), 80);
+  await notifyTeam(
+    "דיווח על בעיה באתר",
+    [`שם: ${name || "לא צוין"}`, `ליצירת קשר: ${contact}`, `עמוד: ${page || "לא צוין"}`, "", message, "", "הדיווח שמור גם בניהול."],
+    contact,
+  );
   redirect("/report-problem?sent=1");
 }

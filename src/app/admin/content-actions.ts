@@ -14,6 +14,7 @@ import {
   uploadPath,
   type FieldErrors,
 } from "@/lib/admin/validate";
+import { compressUpload } from "@/lib/media/compress-server";
 import { createClient } from "@/lib/supabase/server";
 
 /*
@@ -50,12 +51,13 @@ async function upload(
   supabase: Supabase,
   folder: "businesses" | "offers",
   id: string,
-  file: File,
+  original: File,
 ): Promise<string | null> {
+  const file = await compressUpload(original);
   const path = uploadPath(folder, id, file);
   const { error } = await supabase.storage
     .from("media")
-    .upload(path, file, { contentType: file.type, upsert: false });
+    .upload(path, file, { contentType: file.type, upsert: false, cacheControl: "31536000" });
   if (error) {
     console.error("media upload failed", error.message);
     return null;

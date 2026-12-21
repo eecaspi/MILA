@@ -14,6 +14,7 @@ const nav = [
   { href: "/admin/offers", label: "הטבות" },
   { href: "/admin/banners", label: "באנרים" },
   { href: "/admin/popup", label: "פופאפ" },
+  { href: "/admin/media", label: "תמונות ומהירות" },
   { href: "/admin/invites", label: "קישורי הזמנה" },
   { href: "/admin/notifications", label: "התראות" },
   { href: "/admin/contracts", label: "הסכמים" },

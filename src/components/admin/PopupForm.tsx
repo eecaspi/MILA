@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { savePopup, type PopupState } from "@/app/admin/popup-actions";
 import { IMAGE_MIME, MAX_BANNER_IMAGE_BYTES, MAX_BANNER_VIDEO_BYTES, VIDEO_MIME } from "@/lib/banners";
+import { compressImage } from "@/lib/media/compress-client";
 import { createClient } from "@/lib/supabase/client";
 import { inputClass } from "./styles";
 
@@ -25,7 +26,8 @@ export function PopupForm({ values }: { values: Values }) {
 
   const [liky, setLiky] = useState(values.liky_url);
 
-  async function upload(file: File, allowVideo: boolean): Promise<string | { error: string }> {
+  async function upload(original: File, allowVideo: boolean): Promise<string | { error: string }> {
+    const file = IMAGE_MIME.includes(original.type) && original.size <= MAX_BANNER_IMAGE_BYTES ? await compressImage(original) : original;
     const isImage = IMAGE_MIME.includes(file.type);
     const isVideo = allowVideo && VIDEO_MIME.includes(file.type);
     if (!isImage && !isVideo) return { error: allowVideo ? "אפשר להעלות תמונה (JPG, PNG, WEBP) או סרטון (MP4, WEBM)." : "אפשר להעלות תמונה בפורמט JPG, PNG או WEBP." };
@@ -34,7 +36,7 @@ export function PopupForm({ values }: { values: Values }) {
     const ext = file.type === "video/webm" ? "webm" : file.type === "video/mp4" ? "mp4" : file.type.split("/")[1]!.replace("jpeg", "jpg");
     const path = `banners/${crypto.randomUUID()}.${ext}`;
     const supabase = createClient();
-    const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type });
+    const { error } = await supabase.storage.from("media").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
     if (error) return { error: "ההעלאה נכשלה. נסי שוב." };
     return supabase.storage.from("media").getPublicUrl(path).data.publicUrl;
   }

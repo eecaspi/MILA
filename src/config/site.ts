@@ -62,7 +62,7 @@ export const siteConfig = {
      * WhatsApp community/group invite link. Leave null until the groups are open:
      * the site then shows a "coming soon" state instead of a dead link.
      */
-    whatsappUrl: null as string | null,
+    whatsappUrl: "https://chat.whatsapp.com/BBFGt3YP5BN0qYzwjfP72p" as string | null,
   },
   features: {
     /**

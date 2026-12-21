@@ -36,7 +36,7 @@ export const siteConfig = {
     companyId: "516941044",
     contactEmail: "liky.club@gmail.com",
     /** Postal address of the database holder; shown in the privacy policy only when set. */
-    address: null as string | null,
+    address: "שבט דן 12" as string | null,
     /** Where Supabase and Vercel store the data (e.g. "Frankfurt, Germany"); shown only when set. */
     dataRegion: null as string | null,
     /** Bump when terms/privacy text changes materially; stored with each sign-up consent. */

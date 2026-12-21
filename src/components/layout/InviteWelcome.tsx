@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 /** Flip to false when the site opens to everyone. */
-const INVITE_ACTIVE = true;
+const INVITE_ACTIVE = false;
 const GENERAL = "*";
 const NAME_KEY = "liky-invite-name";
 const SHOWN_KEY = "liky-invite-shown";

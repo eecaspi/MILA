@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { parseInquiry } from "@/lib/inquiry";
 import { notifyTeam } from "@/lib/notify/email";
 import { createClient } from "@/lib/supabase/server";
@@ -25,20 +26,22 @@ export async function submitInquiry(formData: FormData): Promise<void> {
     p_consent: true,
   });
   if (error) redirect("/for-businesses?error=failed");
-  await notifyTeam(
-    `פנייה חדשה מבעל עסק: ${v.business}`,
-    [
-      `עסק: ${v.business}`,
-      `שם: ${v.name}`,
-      `טלפון: ${v.phone}`,
-      `מייל: ${v.email}`,
-      `אתר: ${v.website}`,
-      "",
-      v.message,
-      "",
-      "הפנייה שמורה גם בניהול, בעמוד הפניות.",
-    ],
-    v.email,
+  after(() =>
+    notifyTeam(
+      `פנייה חדשה מבעל עסק: ${v.business}`,
+      [
+        `עסק: ${v.business}`,
+        `שם: ${v.name}`,
+        `טלפון: ${v.phone}`,
+        `מייל: ${v.email}`,
+        `אתר: ${v.website}`,
+        "",
+        v.message,
+        "",
+        "הפנייה שמורה גם בניהול, בעמוד הפניות.",
+      ],
+      v.email,
+    ),
   );
   redirect("/for-businesses?sent=1");
 }

@@ -49,7 +49,7 @@ export const siteConfig = {
    * Search-engine visibility. Keep false during early access: Google and others are told not to
    * list the site. Set to true on launch day (robots.txt, the sitemap and the page tags all follow).
    */
-  searchIndexing: true as boolean,
+  searchIndexing: false as boolean,
   nav: [
     { href: "/", label: "ראשי" },
     { href: "/deals", label: "ליקי מצאה לך" },
@@ -70,7 +70,7 @@ export const siteConfig = {
      * the site; everyone else gets the "coming soon" page (a few pages stay open: login,
      * business contracts, legal pages). Set to true at launch.
      */
-    publicSite: true as boolean,
+    publicSite: false as boolean,
     /**
      * Showcase stage: offers show their benefit (e.g. "20% הנחה") but never the
      * coupon code. Codes stay in the database for later and are stripped from
@@ -82,7 +82,7 @@ export const siteConfig = {
      * "מועדון הלקוחות · בעבודה" and only the team signs in (accounts are created
      * by an admin). The sign-up action refuses on the server while this is false.
      */
-    memberSignup: true as boolean,
+    memberSignup: false as boolean,
     /**
      * Personal one-day coupon codes: a signed-in member can claim a code on an offer
      * (max 3 live codes, each valid 24 hours). The public codes above stay hidden.

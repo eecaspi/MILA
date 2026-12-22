@@ -37,6 +37,13 @@ export function Tracker() {
   const pathname = usePathname();
 
   useEffect(() => {
+    try {
+      const key = `pv:${pathname}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      /* storage blocked: just count the view */
+    }
     const params = new URLSearchParams(window.location.search);
     track({
       type: "page_view",

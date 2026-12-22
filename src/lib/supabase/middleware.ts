@@ -50,10 +50,10 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Touching auth triggers the refresh. Do not remove.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Touching auth triggers the refresh. Do not remove. Visitors with no sign-in cookie
+  // have nothing to refresh, so they skip the call entirely.
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-"));
+  const user = hasAuthCookie ? (await supabase.auth.getUser()).data.user : null;
 
   if (!siteConfig.features.publicSite && !isOpenPath(request.nextUrl.pathname)) {
     const q = request.nextUrl.searchParams;

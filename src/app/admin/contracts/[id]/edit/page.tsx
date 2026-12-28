@@ -34,6 +34,7 @@ export default async function EditContractPage({ params }: { params: Promise<{ i
           id: data.id as string,
           label: data.label as string,
           commissionPercent: terms.commissionPercent,
+          commissionText: terms.commissionText,
           noticeDays: terms.noticeDays,
           courtCity: terms.courtCity,
         }}

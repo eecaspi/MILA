@@ -81,9 +81,9 @@ export default async function ContractPage({ params }: { params: Promise<{ token
        <div className="rounded-3xl border border-accent/20 p-5 sm:p-9">
         <ContractText terms={terms} />
         <section className="mt-8 rounded-2xl bg-accent-soft p-5">
-          <h2 className="text-base font-bold text-ink">נספח א&apos;: שיעור העמלה</h2>
-          <p className="mt-1 text-2xl font-extrabold text-accent">{terms.commissionPercent}%</p>
-          <p className="text-sm text-ink">מערך מכירה מיוחסת, לפי האמור בהסכם.</p>
+          <h2 className="text-base font-bold text-ink">נספח א&apos;: העמלה</h2>
+          <p className={`mt-1 font-extrabold text-accent ${terms.commissionText ? "text-lg" : "text-2xl"}`}>{terms.commissionText ?? `${terms.commissionPercent}%`}</p>
+          <p className="text-sm text-ink">{terms.commissionText ? "לפי האמור בהסכם." : "מערך מכירה מיוחסת, לפי האמור בהסכם."}</p>
         </section>
        </div>
       </div>

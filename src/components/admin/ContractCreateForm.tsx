@@ -7,6 +7,7 @@ export interface ContractEditValues {
   id: string;
   label: string;
   commissionPercent: number;
+  commissionText?: string;
   noticeDays: number;
   courtCity: string;
 }
@@ -25,11 +26,16 @@ export function ContractCreateForm({ edit }: { edit?: ContractEditValues }) {
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
           <span className={lab}>עמלה לליקי (%)</span>
-          <input name="commissionPercent" type="number" min={1} max={100} step="0.5" required defaultValue={edit?.commissionPercent ?? 3} dir="ltr" className={input} />
+          <input name="commissionPercent" type="number" min={1} max={100} step="0.5" defaultValue={edit ? edit.commissionPercent || "" : 3} dir="ltr" className={input} />
         </label>
         <label className="block">
           <span className={lab}>ימי הודעה מראש (שינוי / הפסקה)</span>
           <input name="noticeDays" type="number" min={0} max={180} required defaultValue={edit?.noticeDays} dir="ltr" className={input} />
+        </label>
+        <label className="col-span-2 block">
+          <span className={lab}>או עמלה אחרת, במילים (לא חובה)</span>
+          <input name="commissionText" maxLength={400} defaultValue={edit?.commissionText} placeholder="למשל: סכום קבוע של 500 ₪ לחודש, בתוספת מע״מ" className={input} />
+          <span className="mt-1 block text-xs text-ink-soft">אם כתבת כאן, הטקסט הזה יופיע בהסכם במקום האחוז.</span>
         </label>
         <label className="col-span-2 block">
           <span className={lab}>עיר בית המשפט המוסמך</span>

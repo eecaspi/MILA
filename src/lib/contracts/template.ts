@@ -1,10 +1,12 @@
 import { siteConfig } from "@/config/site";
 
-export const CONTRACT_VERSION = "2026-12-v11";
+export const CONTRACT_VERSION = "2026-12-v12";
 
 /** Values the team sets per business when it creates a contract link. */
 export interface ContractTerms {
   commissionPercent: number;
+  /** Free-text commission (e.g. a fixed monthly amount). When set it replaces the percentage. */
+  commissionText?: string;
   vat: "without" | "with";
   paymentDays: number;
   reportPeriod: "monthly" | "biweekly";
@@ -86,11 +88,14 @@ export function parseTerms(value: unknown): ContractTerms | null {
   const commissionPercent = Number(v.commissionPercent);
   const paymentDays = Number(v.paymentDays);
   const noticeDays = Number(v.noticeDays);
-  if (!Number.isFinite(commissionPercent) || commissionPercent <= 0 || commissionPercent > 100) return null;
+  const commissionText = String(v.commissionText ?? "").trim().slice(0, 400);
+  const percentOk = Number.isFinite(commissionPercent) && commissionPercent > 0 && commissionPercent <= 100;
+  if (!percentOk && !commissionText) return null;
   if (!Number.isInteger(paymentDays) || paymentDays < 0 || paymentDays > 180) return null;
   if (!Number.isInteger(noticeDays) || noticeDays < 0 || noticeDays > 180) return null;
   return {
-    commissionPercent,
+    commissionPercent: percentOk ? commissionPercent : 0,
+    ...(commissionText ? { commissionText } : {}),
     vat: v.vat === "with" ? "with" : "without",
     paymentDays,
     reportPeriod: v.reportPeriod === "biweekly" ? "biweekly" : "monthly",
@@ -153,12 +158,18 @@ export function contractSections(t: ContractTerms): ContractSection[] {
         "עד ליום ה־5 בכל חודש, יעביר בית העסק לליקי דוח מלא ומפורט של המכירות המיוחסות לליקי בחודש הקודם, שעל בסיסן מחושבת העמלה. אם היום החמישי בחודש חל ביום מנוחה או חג, הדוח יועבר ביום העסקים הבא. ליקי תבדוק את הדוח מול הנתונים והמידע שבידה, ותוכל לבקש מבית העסק הבהרות או אסמכתאות. לאחר קבלת דוח מלא ובדיקתו, תשלח ליקי לבית העסק, בתוך חמישה ימי עסקים, דרישת תשלום בגין העמלה המגיעה לה. בית העסק יעביר את התשלום עד ליום האחרון של אותו חודש קלנדרי שבו נשלחה דרישת התשלום.",
       ],
       bullets: [
-        `בית העסק ישלם לליקי עמלה בשיעור ${t.commissionPercent}% מערך כל מכירה מיוחסת, ${vat}.`,
-        "אין דמי הצטרפות, דמי ניהול או תשלום על פרסום מראש. התשלום חל רק על מכירות מיוחסות.",
-        "העמלה מחושבת לפי מכירות ששולמו בפועל, ולא על עסקאות שבוטלו או שהוחזרו במלואן. בהחזר חלקי תקוזז העמלה בהתאם.",
+        t.commissionText
+          ? `בית העסק ישלם לליקי עמלה כמפורט להלן: ${t.commissionText}`
+          : `בית העסק ישלם לליקי עמלה בשיעור ${t.commissionPercent}% מערך כל מכירה מיוחסת, ${vat}.`,
+        t.commissionText
+          ? "אין דמי הצטרפות או דמי ניהול מעבר לעמלה שנקבעה בהסכם זה."
+          : "אין דמי הצטרפות, דמי ניהול או תשלום על פרסום מראש. התשלום חל רק על מכירות מיוחסות.",
+        ...(t.commissionText
+          ? []
+          : ["העמלה מחושבת לפי מכירות ששולמו בפועל, ולא על עסקאות שבוטלו או שהוחזרו במלואן. בהחזר חלקי תקוזז העמלה בהתאם."]),
         "התשלום ייעשה בהעברה בנקאית לחשבון שיודיע לו ליקי בכתב. אופן ומועד הוצאת המסמך החשבונאי (דרישת תשלום או המסמך המתאים לפי דין) עשויים להשתנות לפי סוג העסקה.",
         "בעיכוב בתשלום יתווספו ריבית והפרשי הצמדה כדין.",
-        "שיעור העמלה נקבע לבית העסק בנפרד, ושינוי בו ייעשה בכתב ובהסכמת שני הצדדים בלבד.",
+        "העמלה נקבעת לבית העסק בנפרד, ושינוי בו ייעשה בכתב ובהסכמת שני הצדדים בלבד.",
       ],
     },
     {
@@ -245,7 +256,7 @@ export function contractPlainText(t: ContractTerms, fields: ContractFields): str
   for (const key of FIELD_KEYS) {
     if (fields[key]) lines.push(`${FIELD_LABELS[key]}: ${fieldDisplay(key, fields[key])}`);
   }
-  lines.push(`עמלה: ${t.commissionPercent}%`);
+  lines.push(t.commissionText ? `עמלה: ${t.commissionText}` : `עמלה: ${t.commissionPercent}%`);
   return lines.join("\n");
 }
 

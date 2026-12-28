@@ -32,7 +32,7 @@ export default async function ContractsPage() {
       <ul className="space-y-3">
         {rows.map((c) => {
           const url = `${origin}/contract/${c.token}`;
-          const terms = (c.terms ?? {}) as { commissionPercent?: number };
+          const terms = (c.terms ?? {}) as { commissionPercent?: number; commissionText?: string };
           return (
             <li key={c.id as string} className="max-w-xl space-y-2 rounded-2xl bg-surface p-4 shadow-[var(--shadow-card)]">
               <div className="flex items-baseline justify-between gap-3">
@@ -40,7 +40,7 @@ export default async function ContractsPage() {
                 <span className="text-sm font-semibold text-accent">{STATUS[c.status as string] ?? c.status}</span>
               </div>
               <p className="text-xs text-ink-soft">
-                עמלה {terms.commissionPercent}%
+                עמלה {terms.commissionText ? terms.commissionText : `${terms.commissionPercent}%`}
                 {c.signed_at
                   ? ` · נחתם ע״י ${c.signer_name}${c.signer_role ? `, ${c.signer_role}` : ""} ב-${new Date(c.signed_at as string).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" })}`
                   : ""}
